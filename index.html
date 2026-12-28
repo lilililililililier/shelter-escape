@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>收容所逃生 · 入口</title>
+<style>
+  :root{
+    --bg:#0a0806; --ink:#cbbfa8; --ink-dim:#8a7f6c; --gold:#8a6a3a; --line:rgba(138,106,58,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(138,106,58,.10), transparent 60%),
+      radial-gradient(800px 400px at 50% 110%, rgba(120,40,30,.10), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Courier New", ui-monospace, "Noto Sans SC", monospace;
+    display:flex; align-items:center; justify-content:center;
+    padding:32px 20px;
+    letter-spacing:.08em;
+  }
+  .wrap{width:100%; max-width:760px}
+  .mark{
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:28px; color:var(--ink-dim); font-size:12px;
+  }
+  .mark::before,.mark::after{content:""; height:1px; flex:1; background:var(--line)}
+  h1{
+    margin:0 0 10px; font-size:clamp(26px,5vw,40px); font-weight:400;
+    letter-spacing:.42em; text-align:center; text-indent:.42em;
+    color:#e8dfcf;
+    text-shadow:0 0 18px rgba(138,106,58,.35);
+  }
+  .sub{
+    margin:0 0 34px; text-align:center; font-size:12px; line-height:2;
+    color:var(--ink-dim);
+  }
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  a.card{
+    display:block; padding:22px 16px; text-decoration:none; color:var(--ink);
+    border:1px solid var(--line); background:rgba(26,20,14,.55);
+    transition:border-color .18s, background .18s, transform .18s;
+  }
+  a.card:hover{border-color:var(--gold); background:rgba(40,30,20,.75); transform:translateY(-2px)}
+  .card b{display:block; font-size:15px; letter-spacing:.28em; margin-bottom:8px; color:#e8dfcf}
+  .card span{display:block; font-size:11px; line-height:1.9; color:var(--ink-dim)}
+  .foot{
+    margin-top:28px; padding-top:16px; border-top:1px solid var(--line);
+    font-size:11px; color:var(--ink-dim); line-height:2;
+    display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  @media (max-width:640px){
+    .cards{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="mark">SITE-19 · 收容程序 第六版</div>
+  <h1>收容所逃生</h1>
+  <p class="sub">
+    单文件 · 零外部资源 · 画面与声音全部由代码生成<br>
+    盯住它，173 才不动；096 不能看脸；106 怕光；682 只能压住十八秒。
+  </p>
+
+  <div class="cards">
+    <a class="card" href="game.html">
+      <b>电 脑 版</b>
+      <span>键鼠操作 · 全球排行榜<br>WASD 移动 · 鼠标转向</span>
+    </a>
+    <a class="card" href="mobile.html">
+      <b>手 机 版</b>
+      <span>横屏游玩 · 虚拟摇杆<br>点击屏幕转向</span>
+    </a>
+    <a class="card" href="about.html">
+      <b>作 品 简 介</b>
+      <span>玩法与亮点 · 操作对照<br>在线试玩与仓库地址</span>
+    </a>
+  </div>
+
+  <div class="foot">
+    <span>需要现代浏览器 · 首次点击后才有声音</span>
+    <span>v1.4 · 六区域 / 三结局 / 三档难度</span>
+  </div>
+</div>
+<script>
+(function(){
+  // 触屏设备直接进手机版（电脑版仅支持键鼠）
+  var touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  if(touch){ location.replace('mobile.html'); }
+})();
+</script>
+</body>
+</html>
