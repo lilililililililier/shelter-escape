@@ -10,4 +10,4 @@ jobs:
         with:
           node-version: '22'
       - name: 跑测试
-        run: node --test tests/
+        run: node --test
